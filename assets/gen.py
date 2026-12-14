@@ -9,35 +9,27 @@ S = "font-family:'Instrument Serif',Georgia,'Times New Roman',serif;font-style:i
 RM = "@media (prefers-reduced-motion:reduce){*{animation:none!important;opacity:1!important;transform:none!important}}"
 UP = "@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}"
 b64 = lambda p: base64.b64encode(open(p, 'rb').read()).decode()
-CH, CHS = b64('assets/character.png'), b64('assets/character-sm.png')
+CH, CHS = b64('assets/character.jpg'), b64('assets/character-sm.jpg')
+BLUE = '#8A9FFD'  # same blue as the profile picture
 
 def hero(t):
     chips = ''
     for i, (x, s) in enumerate([(72,'SLMs'),(140,'LoRA fine-tuning'),(290,'LLM agents'),(404,'RAG'),(462,'Voice AI'),(550,'Next.js')]):
         chips += f'<text x="{x}" y="446" font-size="17" font-weight="{700 if i==0 else 500}" fill="{t["ink"] if i==0 else t["mut"]}">{s}</text>'
-    # agent network floating in the panel
-    nodes = [(838, 92), (930, 60), (1010, 110), (868, 170), (960, 150)]
-    edges = [(0,1),(1,2),(0,3),(3,4),(1,4),(2,4)]
-    net = ''.join(f'<line class="e" style="animation-delay:{i*.35}s" x1="{nodes[a][0]}" y1="{nodes[a][1]}" x2="{nodes[b][0]}" y2="{nodes[b][1]}"/>' for i,(a,b) in enumerate(edges))
-    net += ''.join(f'<circle class="n" style="animation-delay:{i*.5}s;transform-origin:{x}px {y}px" cx="{x}" cy="{y}" r="7"/>' for i,(x,y) in enumerate(nodes))
     return f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="520" viewBox="0 0 1200 520">
 <defs><clipPath id="p"><rect x="760" y="24" width="416" height="472" rx="28"/></clipPath>
-<linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{t['panel']}"/><stop offset="1" stop-color="{t['panel2']}"/></linearGradient>
 <style>
 .f{{{F}}} .s{{{S}}}
 .up{{opacity:0;animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}} {UP}
 .ch{{animation:float 5s ease-in-out infinite}} @keyframes float{{50%{{transform:translateY(-8px)}}}}
-.e{{stroke:{t['acc']};stroke-width:2;stroke-dasharray:5 7;opacity:.55;animation:dash 1.4s linear infinite}} @keyframes dash{{to{{stroke-dashoffset:-24}}}}
-.n{{fill:#fff;stroke:{t['acc']};stroke-width:3;animation:pulse 2.5s ease-in-out infinite}} @keyframes pulse{{50%{{transform:scale(1.35)}}}}
 .dot{{animation:blink 2s ease-in-out infinite}} @keyframes blink{{50%{{opacity:.3}}}}
 .cur{{animation:blink 1s steps(1) infinite}}
 {RM}
 </style></defs>
 <rect width="1200" height="520" rx="28" fill="{t['bg']}"/>
 <rect x=".5" y=".5" width="1199" height="519" rx="28" fill="none" stroke="{t['rule']}"/>
-<g clip-path="url(#p)"><rect x="760" y="24" width="416" height="472" fill="url(#pg)"/>
-<g opacity=".5">{''.join(f'<line x1="760" y1="{y}" x2="1176" y2="{y}" stroke="{t["acc"]}" stroke-opacity=".08"/>' for y in range(64,496,40))}</g>
-<g class="ch"><image x="788" y="70" width="360" height="{int(360*860/588)}" href="data:image/png;base64,{CH}"/></g>
+<g clip-path="url(#p)"><rect x="760" y="24" width="416" height="472" fill="{BLUE}"/>
+<g class="ch"><image x="728" y="20" width="480" height="480" href="data:image/jpeg;base64,{CH}"/></g>
 </g>
 <g class="f">
 <g class="up" style="animation-delay:.05s"><circle class="dot" cx="78" cy="74" r="5" fill="{t['acc']}"/>
@@ -79,11 +71,11 @@ def process(t):
     return o + '</g></svg>'
 
 def footer(t):
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="260" viewBox="0 0 1200 260"><defs><clipPath id="c"><rect width="1200" height="260" rx="28"/></clipPath></defs><style>.f{{{F}}} .s{{{S}}} .w{{transform-origin:110px 200px;animation:wave 3s ease-in-out infinite}} @keyframes wave{{0%,70%,100%{{transform:rotate(0)}}80%{{transform:rotate(-4deg)}}90%{{transform:rotate(3deg)}}}} {RM}</style>
-<g clip-path="url(#c)"><rect width="1200" height="260" fill="{t['panel']}"/>
-<g class="w"><image x="56" y="40" width="160" height="234" href="data:image/png;base64,{CHS}"/></g></g>
-<g class="f"><text x="260" y="112" font-size="44" font-weight="800" letter-spacing="-1.8" fill="#0B0D12">Building something with AI?</text>
-<text x="260" y="166" font-size="44" font-weight="400" letter-spacing="-1" fill="#0B0D12">Let&apos;s make it feel <tspan class="s" font-size="52" fill="#1F4FFF">inevitable.</tspan></text>
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="260" viewBox="0 0 1200 260"><defs><clipPath id="c"><rect width="1200" height="260" rx="28"/></clipPath></defs><style>.f{{{F}}} .s{{{S}}} .w{{transform-origin:170px 260px;animation:wave 3s ease-in-out infinite}} @keyframes wave{{0%,70%,100%{{transform:rotate(0)}}80%{{transform:rotate(-4deg)}}90%{{transform:rotate(3deg)}}}} {RM}</style>
+<g clip-path="url(#c)"><rect width="1200" height="260" fill="{BLUE}"/>
+<g class="w"><image x="28" y="8" width="284" height="284" href="data:image/jpeg;base64,{CHS}"/></g></g>
+<g class="f"><text x="336" y="116" font-size="40" font-weight="800" letter-spacing="-1.8" fill="#0B0D12">Building something with AI?</text>
+<text x="336" y="168" font-size="40" font-weight="400" letter-spacing="-1" fill="#0B0D12">Let&apos;s make it feel <tspan class="s" font-size="48" fill="#14248A">inevitable.</tspan></text>
 <rect x="912" y="100" width="232" height="60" rx="30" fill="#0B0D12"/><text x="1028" y="137" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">Say hi on LinkedIn  ↗</text></g></svg>'''
 
 for n, fn in [('hero', hero), ('pillars', pillars), ('process', process), ('footer', footer)]:
